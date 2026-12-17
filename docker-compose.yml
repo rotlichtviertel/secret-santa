@@ -1,0 +1,17 @@
+name: secret-santa
+
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    environment:
+      # Впиши токен и числовой ID вместо выражений в кавычках
+      # или оставь эти строки и заполни файл .env рядом с docker-compose.yml.
+      BOT_TOKEN: "${BOT_TOKEN:-}"
+      ADMIN_ID: "${ADMIN_ID:-0}"
+      DB_PATH: /app/data/santa.sqlite3
+    volumes:
+      - santa_data:/app/data
+
+volumes:
+  santa_data:
